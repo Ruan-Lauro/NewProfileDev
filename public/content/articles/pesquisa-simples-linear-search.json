@@ -1,0 +1,62 @@
+{
+  "slug": "pesquisa-simples-linear-search",
+  "title": "Pesquisa Simples (Linear Search)",
+  "summary": "Pesquisa simples em C#",
+  "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSW_XA8YmOdZfnnVAwigx-plkb4653d5_HQgr2vd9cdfg&s=10",
+  "tags": [
+    "algoritmos",
+    "C#",
+    "Programação",
+    "Estrutura de dados"
+  ],
+  "date": "2026-12-04",
+  "updatedAt": "2026-12-07T12:49:18.495Z",
+  "draft": false,
+  "readingTime": 4,
+  "content": "<p>Busca Linear (Linear Search) em C#</p><p>A <strong>busca linear</strong> (ou pesquisa simples) procura um valor verificando os itens um por um, do primeiro ao último. Ela para quando encontra o valor ou quando a lista acaba.</p><h2>Como funciona</h2><p>Imagine que você procura uma carta em um monte, virando uma de cada vez:</p><ol><li><p>Comece pelo primeiro item.</p></li><li><p>Compare o item com o valor procurado.</p></li><li><p>Se for igual, pare: você encontrou.</p></li><li><p>Se for diferente, vá para o próximo.</p></li></ol><h2>O código em C#</h2><pre><code class=\"language-csharp\">int[] numeros = { 10, 20, 30, 40, 50 };\nint procurado = 30;\n\nfor (int i = 0; i &lt; numeros.Length; i++)\n{\n    if (numeros[i] == procurado)\n    {\n        Console.WriteLine($\"Encontrado na posição {i}\");\n        break;\n    }\n}</code></pre><p>O <code>for</code> percorre a lista, o <code>if</code> compara cada número com o procurado e o <code>break</code> encerra a busca.</p><h2>Passo a passo</h2><h3>1. Preparação</h3><pre><code class=\"language-csharp\">int[] numeros = { 10, 20, 30, 40, 50 };\nint procurado = 30;</code></pre><p>Criamos a lista e definimos o valor que queremos achar. Cada número tem uma posição (índice), contada a partir do 0:</p><pre><code class=\"language-text\">Posição:  0    1    2    3    4\nValor:   10   20   30   40   50</code></pre><h3>2. O laço for</h3><pre><code class=\"language-csharp\">for (int i = 0; i &lt; numeros.Length; i++)</code></pre><ul><li><p><code>int i = 0</code>: começa na posição 0.</p></li><li><p><code>i &lt; numeros.Length</code>: continua enquanto <code>i</code> for menor que 5, o tamanho da lista.</p></li><li><p><code>i++</code>: depois de cada volta, avança uma posição.</p></li></ul><h3>3. A comparação</h3><pre><code class=\"language-csharp\">if (numeros[i] == procurado)</code></pre><p><code>numeros[i]</code> é o número que está na posição <code>i</code>. O <code>==</code> pergunta: esse número é igual ao procurado?</p><h3>4. O que acontece em cada volta</h3><p><strong>Volta 1:</strong> <code>i = 0</code></p><ul><li><p><code>numeros[0]</code> vale 10.</p></li><li><p>10 == 30? <strong>Falso.</strong></p></li><li><p>O <code>if</code> é ignorado e <code>i</code> passa a valer 1.</p></li></ul><p><strong>Volta 2:</strong> <code>i = 1</code></p><ul><li><p><code>numeros[1]</code> vale 20.</p></li><li><p>20 == 30? <strong>Falso.</strong></p></li><li><p><code>i</code> passa a valer 2.</p></li></ul><p><strong>Volta 3:</strong> <code>i = 2</code></p><ul><li><p><code>numeros[2]</code> vale 30.</p></li><li><p>30 == 30? <strong>Verdadeiro!</strong></p></li><li><p>O programa mostra a mensagem e o <code>break</code> encerra o laço.</p></li></ul><p>Saída no console:</p><pre><code class=\"language-text\">Encontrado na posição 2</code></pre><p>As posições 3 e 4 (valores 40 e 50) nem chegam a ser verificadas.</p><h3>Outro exemplo: procurando o 50</h3><p>Com <code>int procurado = 50;</code>, o programa compara 10, 20, 30, 40 e só acha na quinta volta:</p><pre><code class=\"language-text\">Encontrado na posição 4</code></pre><h2>E se o valor não existir?</h2><p>Do jeito que está, o programa não mostra nada. Para avisar o usuário, use uma variável de controle:</p><pre><code class=\"language-csharp\">bool encontrado = false;\n\nfor (int i = 0; i &lt; numeros.Length; i++)\n{\n    if (numeros[i] == procurado)\n    {\n        Console.WriteLine($\"Encontrado na posição {i}\");\n        encontrado = true;\n        break;\n    }\n}\n\nif (!encontrado)\n{\n    Console.WriteLine(\"Valor não encontrado\");\n}</code></pre><h2>Eficiência</h2><ul><li><p><strong>Melhor caso:</strong> o valor é o primeiro item (1 comparação).</p></li><li><p><strong>Pior caso:</strong> o valor é o último ou não existe (aqui, 5 comparações).</p></li></ul><p>Por isso dizemos que a busca linear é <strong>O(n)</strong>: quanto maior a lista, mais comparações podem ser necessárias.</p><h2>Quando usar</h2><p>É uma boa escolha para listas pequenas ou <strong>desordenadas</strong>, pois não exige nenhuma organização prévia. Em listas grandes e já ordenadas, a busca binária costuma ser muito mais rápida.</p><h2>Atividade</h2><p><strong>1.</strong> Com suas palavras, explique o que é a busca linear.</p><p><strong>2.</strong> Em que ordem a busca linear verifica os elementos do array?<br>a) Do último para o primeiro<br>b) Do primeiro para o último<br>c) Começando pelo meio<br>d) Em ordem aleatória</p><p><strong>3.</strong> Qual é a função do <code>break</code> neste código?</p><p><strong>4.</strong> Se <code>procurado = 40</code>, qual será a saída no console e quantas comparações serão feitas?</p><p><strong>5.</strong> Se <code>procurado = 10</code>, quantas comparações serão feitas? Esse é o melhor ou o pior caso? Justifique.</p><p><strong>6.</strong> Se <code>procurado = 99</code>, o que acontece? Quantas comparações são feitas?</p><p><strong>7.</strong> Complete as lacunas para que o código funcione:</p><pre><code class=\"language-csharp\">for (int i = 0; i ____ numeros.Length; i++)\n{\n    if (numeros[i] ____ procurado)\n    {\n        Console.WriteLine($\"Encontrado na posição {i}\");\n        ____;\n    }\n}\n</code></pre><p><strong>8.</strong> Considere o array <code>{ 5, 8, 12, 20 }</code> e <code>procurado = 12</code>. Faça o teste de mesa preenchendo a tabela:</p><p>Volta i numeros[i] numeros[i] == 12? 1 2 3</p><p>Qual será a saída no console?</p><p><strong>9.</strong> Uma lista tem 1000 elementos e o valor procurado é o último. Quantas comparações a busca linear faz? Por que dizemos que ela é O(n)?</p><p><strong>10.</strong> Altere o código para que, quando o valor não existir no array, o programa exiba \"Valor não encontrado\". Dica: use uma variável <code>bool</code>.</p>",
+  "references": [
+    {
+      "title": "NOTAS DE AULA – ALGORITMOS E PROGRAMAÇÃO DE COMPUTADORES 63 Prof. Rodrigo de Oliveira",
+      "url": "https://www.ic.unicamp.br/~oliveira/doc/mc102_2s2004/aula_Busca.pdf",
+      "type": "Artigo",
+      "note": ""
+    },
+    {
+      "title": "Importância da análise de complexidade de algoritmos",
+      "url": "https://www.alura.com.br/artigos/analise-complexidade-algoritmos-qual-importancia",
+      "type": "Artigo",
+      "note": ""
+    },
+    {
+      "title": "Análise de Algoritmos: Tipos de Busca - Busca Linear",
+      "url": "https://www.dio.me/articles/analise-de-algoritmos-tipos-de-busca-busca-linear",
+      "type": "Artigo",
+      "note": ""
+    },
+    {
+      "title": "Busca linear",
+      "url": "https://coddy.tech/visualize/pt/searching/linear-search",
+      "type": "Artigo",
+      "note": ""
+    },
+    {
+      "title": "Algoritmos de Busca de Dados - Aula 15 - Curso de Lógica de Programação",
+      "url": "https://youtu.be/6hXrChaH13U?si=1tk48pEO53Fyc3hu",
+      "type": "Vídeo",
+      "note": "Vídeo do canal:  Dev Victor Navarro"
+    },
+    {
+      "title": "Busca Linear",
+      "url": "https://youtu.be/5SUsBDZ1hZU?si=SY7j-0jCaSgy_xdn",
+      "type": "Vídeo",
+      "note": "Vídeo aula do canal: Computação Simplificada"
+    }
+  ],
+  "attachments": [
+    {
+      "name": "Algoritmos.pptx",
+      "url": "/uploads/2026-12/algoritmos-b2ed67.pptx",
+      "size": "1507038"
+    }
+  ]
+}

@@ -1,5 +1,33 @@
 [
   {
+    "slug": "busca-binaria-binary-search-em-c",
+    "title": "Busca Binária (Binary Search) em C#",
+    "summary": "Busca binária em C#",
+    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSW_XA8YmOdZfnnVAwigx-plkb4653d5_HQgr2vd9cdfg&s=10",
+    "tags": [
+      "algoritmos",
+      "C#",
+      "Programação",
+      "Estrutura de Dados"
+    ],
+    "date": "2026-12-07",
+    "readingTime": 9
+  },
+  {
+    "slug": "pesquisa-simples-linear-search",
+    "title": "Pesquisa Simples (Linear Search)",
+    "summary": "Pesquisa simples em C#",
+    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSW_XA8YmOdZfnnVAwigx-plkb4653d5_HQgr2vd9cdfg&s=10",
+    "tags": [
+      "algoritmos",
+      "C#",
+      "Programação",
+      "Estrutura de dados"
+    ],
+    "date": "2026-12-04",
+    "readingTime": 4
+  },
+  {
     "slug": "4-estruturas-de-repeticao-em-c",
     "title": "4º Estruturas de Repetição em C#",
     "summary": "Lógica de Programação • Fundamentos da Linguagem C#",
